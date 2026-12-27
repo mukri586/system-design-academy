@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import {useEffect,useMemo,useState} from "react";
-import {ArrowDownRight,ArrowLeft,ArrowRight,Check,ChevronRight,CircleAlert,Copy,Download,Play,Plus,RotateCcw,Save,Trash2,X} from "lucide-react";
+import {useEffect,useMemo,useState,type DragEvent} from "react";
+import {ArrowLeft,ArrowRight,Check,ChevronRight,CircleAlert,Play,Plus,RotateCcw,Save,Trash2,X} from "lucide-react";
 type Kind="client"|"gateway"|"rate-limiter"|"service"|"cache"|"queue"|"worker"|"database"|"idempotency"|"circuit-breaker"|"auth"|"cdn"|"object-store";
 type CatalogItem={kind:Kind;label:string;description:string;capacity:number};
 type GraphNode={id:string;kind:Kind;label:string;x:number;y:number;failed:boolean};
@@ -34,10 +34,10 @@ const [nodes,setNodes]=useState<GraphNode[]>(initial),[edges,setEdges]=useState<
 useEffect(()=>{try{const raw=localStorage.getItem("sda-playground-design");if(raw){const parsed=JSON.parse(raw) as {nodes:GraphNode[];edges:Edge[]};if(Array.isArray(parsed.nodes)&&Array.isArray(parsed.edges)){setNodes(parsed.nodes);setEdges(parsed.edges);}}}catch{/* local design is optional */}},[]);
 const result=useMemo(()=>{
 const active=nodes.filter(n=>!n.failed),has=(kind:Kind)=>nodes.some(n=>n.kind===kind),healthy=(kind:Kind)=>nodes.filter(n=>n.kind===kind&&!n.failed).length;
-const rateLimit=has("rate-limiter")?Math.min(traffic,quota):traffic;
+const rateLimit=has("rate-limiter")&&healthy("rate-limiter")>0?Math.min(traffic,quota):traffic;
 const accepted=Math.max(0,rateLimit),deduped=has("idempotency")?accepted*duplicateRate/100:0;
 const effective=Math.max(0,accepted-deduped);
-const cacheOffload=has("cache")?effective*cacheHit/100:0;
+const cacheOffload=has("cache")&&healthy("cache")>0?effective*cacheHit/100:0;
 const origin=effective-cacheOffload;
 const workers=nodes.filter(n=>n.kind==="worker"&&!n.failed).length;
 const dbs=nodes.filter(n=>n.kind==="database"&&!n.failed).length;
@@ -45,9 +45,9 @@ const services=nodes.filter(n=>n.kind==="service"&&!n.failed).length;
 const hasBreaker=has("circuit-breaker");
 const downstreamFailed=nodes.some(n=>n.failed&&(n.kind==="database"||n.kind==="service"||n.kind==="worker"));
 const breakerOpen=hasBreaker&&downstreamFailed;
-const serviceCapacity=services?services*2500:Infinity;
-const databaseCapacity=dbs?dbs*1800:Infinity;
-const workerCapacity=workers?workers*900:Infinity;
+const serviceCapacity=has("service")?services*2500:Infinity;
+const databaseCapacity=has("database")?dbs*1800:Infinity;
+const workerCapacity=has("worker")?workers*900:Infinity;
 const servingCapacity=Math.min(serviceCapacity,databaseCapacity,workerCapacity);
 const processable=breakerOpen?0:Math.min(origin,servingCapacity);
 const rejected=traffic-accepted;
@@ -58,7 +58,7 @@ const state=breakerOpen?"blocked":rejected>0||queueBacklog>0||processable<origin
 return {accepted,effective,processable,rejected,deduplicated,origin,queueBacklog,latency,state,breakerOpen,active:active.length,total:nodes.length,capacity:Number.isFinite(servingCapacity)?servingCapacity:0};
 },[nodes,traffic,quota,duplicateRate,cacheHit]);
 const addNode=(item:CatalogItem,x=120,y=80)=>{const node:GraphNode={id:makeId(),kind:item.kind,label:item.label,x,y,failed:false};setNodes(current=>[...current,node]);setSelected(node.id);setSaved(false);};
-const onDrop=(e:React.DragEvent<HTMLDivElement>)=>{e.preventDefault();const kind=e.dataTransfer.getData("application/sda-kind") as Kind;const item=catalog.find(x=>x.kind===kind);if(!item)return;const rect=e.currentTarget.getBoundingClientRect();addNode(item,Math.max(10,Math.min(rect.width-190,e.clientX-rect.left-75)),Math.max(10,e.clientY-rect.top-30));};
+const onDrop=(e:DragEvent<HTMLDivElement>)=>{e.preventDefault();const kind=e.dataTransfer.getData("application/sda-kind") as Kind;const item=catalog.find(x=>x.kind===kind);if(!item)return;const rect=e.currentTarget.getBoundingClientRect();addNode(item,Math.max(10,Math.min(rect.width-190,e.clientX-rect.left-75)),Math.max(10,e.clientY-rect.top-30));};
 const dragNode=(e:React.DragEvent<HTMLDivElement>,id:string)=>{e.dataTransfer.setData("application/sda-node",id);e.dataTransfer.effectAllowed="move";};
 const onBoardDrop=(e:React.DragEvent<HTMLDivElement>)=>{const id=e.dataTransfer.getData("application/sda-node");if(!id)return; e.preventDefault();const rect=e.currentTarget.getBoundingClientRect();setNodes(current=>current.map(n=>n.id===id?{...n,x:Math.max(10,Math.min(rect.width-190,e.clientX-rect.left-75)),y:Math.max(10,e.clientY-rect.top-30)}:n));};
 const connect=(id:string)=>{if(!connectFrom){setConnectFrom(id);setSelected(id);return;}if(connectFrom===id){setConnectFrom(null);return;}if(!edges.some(e=>e.from===connectFrom&&e.to===id))setEdges(current=>[...current,{from:connectFrom,to:id}]);setConnectFrom(null);setSelected(id);setSaved(false);};
@@ -79,7 +79,7 @@ return <main className="playground-page"><header className="topbar"><Link classN
 </section>
 <aside className="inspector-column"><div className="panel-label">COMPONENT INSPECTOR</div>{selectedNode?<><div className="inspector-title"><span className={`catalog-dot ${selectedNode.kind}`}/><b>{selectedNode.label}</b></div><label>Display name<input value={selectedNode.label} onChange={e=>{setNodes(current=>current.map(n=>n.id===selectedNode.id?{...n,label:e.target.value}:n));setSaved(false);}}/></label><button className={selectedNode.failed?"restore-node":"fail-node"} onClick={()=>setNodes(current=>current.map(n=>n.id===selectedNode.id?{...n,failed:!n.failed}:n))}>{selectedNode.failed?"Restore component":"Inject component failure"}</button><button className="delete-node" onClick={deleteSelected}><Trash2 size={14}/>Remove component</button></>:<p className="inspector-empty">Select a component on the canvas to inspect, rename, fail, or remove it.</p>}
 <div className="inspector-divider"/><div className="panel-label">WORKLOAD INPUTS</div><label className="range-label">Incoming traffic <b>{traffic.toLocaleString()} req/s</b><input type="range" min="100" max="10000" step="100" value={traffic} onChange={e=>setTraffic(Number(e.target.value))}/></label>{nodes.some(n=>n.kind==="rate-limiter")&&<label className="range-label">Rate-limit quota <b>{quota.toLocaleString()} req/s</b><input type="range" min="100" max="5000" step="100" value={quota} onChange={e=>setQuota(Number(e.target.value))}/></label>}{nodes.some(n=>n.kind==="idempotency")&&<label className="range-label">Duplicate retry share <b>{duplicateRate}%</b><input type="range" min="0" max="50" step="1" value={duplicateRate} onChange={e=>setDuplicateRate(Number(e.target.value))}/></label>}{nodes.some(n=>n.kind==="cache")&&<label className="range-label">Cache hit rate <b>{cacheHit}%</b><input type="range" min="0" max="100" step="5" value={cacheHit} onChange={e=>setCacheHit(Number(e.target.value))}/></label>}
-<div className="inspector-divider"/><div className="panel-label">SIMULATION OUTPUT</div><div className={`playground-state ${result.state}`}>{result.state==="healthy"?"Within modeled capacity":result.state==="degraded"?"Throttling or backlog detected":"Circuit breaker open"}</div><div className="playground-metrics"><div><span>Accepted requests</span><b>{Math.round(result.accepted).toLocaleString()}/s</b></div><div><span>Rate limited</span><b>{Math.round(result.rejected).toLocaleString()}/s</b></div><div><span>Duplicate operations avoided</span><b>{Math.round(result.deduplicated).toLocaleString()}/s</b></div><div><span>Origin load</span><b>{Math.round(result.origin).toLocaleString()}/s</b></div><div><span>Queue backlog growth</span><b>{Math.round(result.queueBacklog).toLocaleString()}/s</b></div><div><span>Estimated response time</span><b>{result.latency===null?"Blocked":`${result.latency} ms`}</b></div></div><p className="playground-caveat">Illustrative deterministic model. Component order, network jitter, workload mix, retries and real database query costs are simplified. A graph is not yet a deployment plan.</p></aside></div>
+<div className="inspector-divider"/><div className="panel-label">SIMULATION OUTPUT</div><div className={`playground-state ${result.state}`}>{result.state==="healthy"?"Within modeled capacity":result.state==="degraded"?"Throttling or backlog detected":"Circuit breaker open"}</div><div className="playground-metrics"><div><span>Accepted requests</span><b>{Math.round(result.accepted).toLocaleString()}/s</b></div><div><span>Rate limited</span><b>{Math.round(result.rejected).toLocaleString()}/s</b></div><div><span>Duplicate operations avoided</span><b>{Math.round(result.deduplicated).toLocaleString()}/s</b></div><div><span>Origin load</span><b>{Math.round(result.origin).toLocaleString()}/s</b></div><div><span>Queue backlog growth</span><b>{Math.round(result.queueBacklog).toLocaleString()}/s</b></div><div><span>Estimated response time</span><b>{result.latency===null?"Blocked":`${result.latency} ms`}</b></div></div><p className="playground-caveat">Illustrative deterministic model. Component order, network jitter, workload mix, retries and real database query costs are simplified. Rate limiting fails open in this teaching model when the limiter is offline; an unavailable idempotency store cannot deduplicate. A graph is not yet a deployment plan.</p></aside></div>
 <div className="playground-footer"><span><Check size={14}/> Design is saved locally in this browser only.</span><Link href="/learn/load-balancing">Return to guided labs <ChevronRight size={14}/></Link></div>
 </div></main>;
 }
