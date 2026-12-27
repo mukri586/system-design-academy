@@ -1,4 +1,4 @@
-export type NodeKind="client"|"gateway"|"service"|"database"|"queue"|"cache"|"cdn"|"worker";
+export type NodeKind="client"|"gateway"|"service"|"database"|"queue"|"cache"|"cdn"|"worker"|"rate-limiter"|"idempotency"|"circuit-breaker"|"auth"|"registry"|"lock"|"observability";
 export type ArchitectureNode={id:string;label:string;subtitle:string;kind:NodeKind;position:[number,number,number];description:string};
 export type ArchitectureEdge={from:string;to:string;label?:string};
 export type ArchitectureDefinition={id:string;title:string;summary:string;nodes:ArchitectureNode[];edges:ArchitectureEdge[];failureTargets:string[];bottleneckHint:string};
