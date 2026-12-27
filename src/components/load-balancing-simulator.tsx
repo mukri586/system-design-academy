@@ -2,7 +2,7 @@
 
 import {useMemo, useState} from "react";
 import dynamic from "next/dynamic";
-import {Activity, AlertTriangle, ArrowLeftRight, Server, ShieldCheck} from "lucide-react";
+import {Activity, AlertTriangle, ArrowLeftRight, ShieldCheck} from "lucide-react";
 
 const RoutingScene = dynamic(() => import("@/components/load-balancing-scene"), {
   ssr: false,
