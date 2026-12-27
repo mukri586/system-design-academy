@@ -12,7 +12,7 @@ An interactive system design learning platform for TPMs and developers. Learn by
 - Topic-specific examples, alternatives, failure scenarios, and design prompts.
 - Deterministic simulator for load distribution, instance failure, queue growth, and cache-origin traffic.
 - Knowledge checks and browser-local lesson completion progress.
-- PWA manifest and app icon.
+- Installable PWA manifest, app icon, and service worker with an offline home-shell fallback.
 - Security response headers, sitemap/robots routes, and GitHub Actions validation workflow.
 
 ## Tech stack
