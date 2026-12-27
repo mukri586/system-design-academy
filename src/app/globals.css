@@ -43,3 +43,31 @@
 @media(max-width:720px){.playground-shell{padding-top:25px}.playground-heading{align-items:flex-start;flex-direction:column}.playground-heading h1{font-size:28px}.playground-workspace{grid-template-columns:1fr}.component-library{order:2}.component-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.builder-column{order:1}.inspector-column{order:3;display:flex}.playground-footer{flex-direction:column}.playground-promo{align-items:flex-start;flex-direction:column;padding:22px}.playground-promo-art{max-width:100%;overflow:auto}.playground-tag{display:none}}
 
 @keyframes sda-flow-dash{to{stroke-dashoffset:-28}}.simulation-running .connection-layer path{stroke-dasharray:7 7;animation:sda-flow-dash .9s linear infinite}.simulation-running .architecture-node:not(.offline){box-shadow:0 0 0 2px #e7f1ff,0 4px 12px #314b6c0b}
+
+
+/* Interactive before/after case-study architecture comparison */
+.architecture-comparison{margin:1.25rem 0 1.5rem;padding:1.25rem;border:1px solid #dce5ef;border-radius:18px;background:linear-gradient(180deg,#fbfdff 0%,#f5f8fc 100%);color:#17243a}
+.comparison-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.comparison-heading p{margin:.35rem 0 0;color:#64748b;font-size:.9rem}
+.comparison-switch{display:inline-flex;padding:4px;gap:3px;border:1px solid #d7e0eb;border-radius:999px;background:#edf2f8}
+.comparison-switch button{border:0;border-radius:999px;padding:.5rem .9rem;background:transparent;color:#526176;font:inherit;font-size:.85rem;font-weight:650;cursor:pointer}
+.comparison-switch button.selected{background:#fff;color:#1d4ed8;box-shadow:0 1px 4px #0f172a18}
+.comparison-switch button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.comparison-stage{margin-top:1rem;padding:1rem;border:1px solid #e0e8f1;border-radius:14px;background:#fff}
+.comparison-stage-title{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.comparison-stage-title h4{margin:0;font-size:1rem;font-weight:700}
+.comparison-dot{width:9px;height:9px;border-radius:50%;background:#d97706}
+.comparison-dot.after{background:#0d9488}
+.comparison-state{margin-left:auto;color:#64748b;font-size:.75rem;font-weight:650}
+.comparison-flow{display:flex;align-items:stretch;gap:.45rem;overflow-x:auto;padding:.9rem .1rem .75rem;scrollbar-width:thin}
+.comparison-flow-part{display:flex;align-items:center;gap:.45rem;flex:0 0 auto;min-width:0}
+.comparison-node{display:flex;flex-direction:column;justify-content:center;gap:.35rem;min-height:76px;width:clamp(112px,15vw,158px);padding:.7rem;border:1px solid #f1d5a5;border-radius:11px;background:#fffaf1;color:#62400c;font-size:.82rem;font-weight:650;line-height:1.35;text-align:center}
+.comparison-node.after{border-color:#b9e2d9;background:#f0fdfa;color:#115e59}
+.comparison-node-index{font-size:.65rem;letter-spacing:.08em;opacity:.65}
+.comparison-arrow{flex:0 0 auto;color:#94a3b8}
+.comparison-summary{margin:.2rem 0 .85rem;color:#334155;font-size:.9rem;line-height:1.55}
+.comparison-implication{display:flex;align-items:flex-start;gap:.6rem;padding:.75rem .85rem;border-radius:10px;background:#f8fafc;color:#475569}
+.comparison-implication svg{flex:0 0 auto;margin-top:2px;color:#64748b}
+.comparison-implication p{margin:0;font-size:.84rem;line-height:1.5}
+.comparison-decision{margin:.9rem 0 .35rem;color:#334155;font-size:.9rem;line-height:1.55}
+@media(max-width:640px){.architecture-comparison{padding:.9rem;border-radius:14px}.comparison-stage{padding:.8rem}.comparison-state{width:100%;margin-left:1.1rem}.comparison-node{width:118px;min-height:72px}.comparison-flow{padding-top:.75rem}}
