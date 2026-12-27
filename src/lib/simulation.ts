@@ -30,7 +30,7 @@ export function simulate(input:SimulationInput):SimulationResult{
   const ids=input.lessonId==="load-balancing"?["app-a","app-b","app-c"]:input.lessonId==="message-queues"?["worker-a","worker-b"]:input.lessonId==="microservices"?["users","orders","payments"]:input.lessonId==="replication-sharding"?["replica1","replica2"]:["cache"];
   const total=ids.length;
   let healthy=ids.filter(id=>!input.failedNodes.includes(id)).length;
-  if(input.correlatedZoneFailure)healthy=Math.max(0,healthy- Math.ceil(total/2));
+  if(input.correlatedZoneFailure)healthy=Math.max(0,healthy-Math.ceil(healthy/2));
   const retryRate=clamp(finite(input.retryRate,0),0,.8);
   const retryAmplification=1/(1-retryRate);
   const effectiveArrivalRate=Math.max(0,input.requestsPerSecond)*retryAmplification;
@@ -47,7 +47,8 @@ export function simulate(input:SimulationInput):SimulationResult{
   const origin=isCache?Math.round(effectiveArrivalRate*(input.failedNodes.includes("cache")?1:1-cacheHit)):null;
   const databaseOpsPerRequest=clamp(finite(input.databaseOpsPerRequest,1),0,100);
   const databaseCapacity=Math.max(1,finite(input.databaseCapacityOpsPerSecond,10000));
-  const databaseUtilization=effectiveArrivalRate*databaseOpsPerRequest/databaseCapacity;
+  const databaseLoadRate=isCache?(origin??effectiveArrivalRate):effectiveArrivalRate;
+  const databaseUtilization=databaseLoadRate*databaseOpsPerRequest/databaseCapacity;
   const serviceTimeMs=clamp(finite(input.baseServiceTimeMs,40),1,10000);
   const stable=utilization!==null&&utilization<1;
   const meanResponseMs=stable?serviceTimeMs/(1-utilization):null;
