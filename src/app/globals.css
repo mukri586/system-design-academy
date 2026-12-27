@@ -90,3 +90,43 @@
 @media(max-width:520px){.topic-primer-heading{flex-direction:column}.topic-primer-grid{grid-template-columns:1fr}.topic-primer-grid .topic-primer-example{grid-column:auto}.topic-primer-footer ul{display:grid;gap:5px}}
 
 /* Detailed concept explorer styles */
+
+/* Concept-first learning: detailed topic explorer before the architecture lab */
+.concept-explorer{margin:0 0 20px;padding:22px;background:#fff;border:1px solid #dfe8f3;border-radius:14px;box-shadow:0 7px 24px #263d5b08}
+.concept-explorer-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}
+.concept-explorer-heading h2{font:800 22px Manrope,sans-serif;letter-spacing:-.5px;margin:8px 0 6px;color:#21324a}
+.concept-explorer-heading p{max-width:760px;color:#6b7b91;font-size:12px;line-height:1.7;margin:0}
+.concept-count{white-space:nowrap;border:1px solid #e1eaf5;border-radius:20px;padding:7px 10px;background:#f7faff;color:#6680a2;font-size:9px;font-weight:700}
+.concept-explorer-grid{display:grid;grid-template-columns:minmax(260px,.86fr) minmax(0,1.14fr);gap:16px;align-items:start}
+.concept-model-column{position:sticky;top:86px;border:1px solid #e4ebf4;border-radius:10px;overflow:hidden;background:#f8fbff}
+.concept-model-caption{display:flex;justify-content:space-between;gap:8px;padding:11px 12px;background:#fff;border-bottom:1px solid #e7edf5;color:#60738d;font-size:8px;font-weight:800;letter-spacing:.7px}
+.concept-model-caption small{font-size:8px;font-weight:400;letter-spacing:0;color:#8795a8}
+.concept-model-scene,.concept-model-scene canvas{height:315px!important}
+.concept-model-loading{height:315px;display:grid;place-items:center;color:#718096;font-size:11px}
+.concept-model-selection{display:grid;gap:4px;padding:12px;background:#fff;border-top:1px solid #e7edf5}
+.concept-model-selection b{font-size:10px;color:#34445b}.concept-model-selection span{font-size:9px;line-height:1.55;color:#718096}
+.concept-learning-goal{display:flex;gap:8px;align-items:flex-start;padding:12px;background:#f0f6ff;color:#466b9f;font-size:10px;line-height:1.6}
+.concept-topic-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.concept-topic-list button{display:flex;align-items:center;gap:6px;border:1px solid #e4ebf3;background:#fff;color:#66778e;border-radius:7px;padding:8px 9px;font-size:9px;text-align:left}
+.concept-topic-list button span{font-size:8px;color:#8da0b8;font-weight:800}.concept-topic-list button svg{margin-left:2px}
+.concept-topic-list button.selected{border-color:#a9c5ee;background:#edf4ff;color:#2f68bd;font-weight:700}
+.concept-detail{border:1px solid #e5ebf3;border-radius:10px;padding:17px;background:#fff}
+.concept-detail-kicker{font-size:8px;font-weight:800;letter-spacing:1px;color:#5685cd}
+.concept-detail h3{font:800 19px Manrope,sans-serif;color:#26364d;margin:7px 0 9px}
+.concept-definition{font-size:12px;line-height:1.75;color:#465a74;margin:0 0 14px}
+.concept-explain-block{padding:12px;border-radius:8px;background:#f7faff;border:1px solid #e8eff8}
+.concept-explain-block>b,.concept-pros-cons b{display:flex;align-items:center;gap:6px;color:#4c79b7;font-size:8px;letter-spacing:.7px}
+.concept-explain-block p,.concept-example p,.concept-model-focus p{font-size:10px;line-height:1.7;color:#63748a;margin:7px 0 0}
+.concept-pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.concept-pros,.concept-cons{padding:12px;border:1px solid #e8eef5;border-radius:8px}
+.concept-pros b{color:#32947f}.concept-cons b{color:#b47c45}
+.concept-pros ul,.concept-cons ul{padding-left:15px;margin:8px 0 0;display:grid;gap:6px}
+.concept-pros li,.concept-cons li{font-size:9px;line-height:1.55;color:#6d7d91}
+.concept-example,.concept-model-focus{padding:12px;margin-top:10px;border:1px solid #e7edf5;border-radius:8px}
+.concept-example{background:#fbfdff}.concept-example>b,.concept-model-focus>b{font-size:8px;letter-spacing:.7px;color:#557db5}
+.concept-model-focus{background:#f5fbf9;border-color:#e1f0ea}.concept-model-focus>b{color:#3a9582}
+.concept-navigation{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #edf1f6}
+.concept-navigation button{display:flex;align-items:center;gap:5px;border:1px solid #dce6f2;background:#fff;color:#416fae;padding:7px 9px;border-radius:6px;font-size:9px;font-weight:700}
+.concept-navigation button:disabled{opacity:.4;cursor:not-allowed}.concept-navigation span{font-size:9px;color:#8795a8}
+@media(max-width:900px){.concept-explorer-grid{grid-template-columns:1fr}.concept-model-column{position:static}.concept-model-scene,.concept-model-scene canvas{height:280px!important}.concept-model-loading{height:280px}}
+@media(max-width:560px){.concept-explorer{padding:14px}.concept-explorer-heading{flex-direction:column}.concept-model-caption{flex-direction:column}.concept-pros-cons{grid-template-columns:1fr}.concept-topic-list button{flex:1 1 calc(50% - 6px)}}
