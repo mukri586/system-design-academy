@@ -34,3 +34,5 @@
 .correlated-toggle{display:flex;align-items:center;gap:8px;color:#596b82;font-size:10px;font-weight:700}.correlated-toggle input{accent-color:#3978df;width:14px;height:14px}
 .assumption-details{margin-top:11px;border-top:1px solid #e8eef5;padding-top:9px}.assumption-details summary{cursor:pointer;color:#53677f;font-size:9px;font-weight:700}.assumption-details ul{padding-left:15px;margin:8px 0 2px;color:#7a899c;font-size:9px;line-height:1.55}.assumption-details li{margin:4px 0}
 .metric-list div b{font-variant-numeric:tabular-nums}
+
+.scenario-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.scenario-presets button{border:1px solid #e3eaf3;border-radius:6px;background:#fff;color:#607188;padding:6px 8px;font-size:9px}.scenario-presets button:hover{border-color:#9bbbe7;background:#f4f8ff;color:#356fbe}
