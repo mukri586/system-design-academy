@@ -26,6 +26,6 @@ export default function ArchitectureComparisonView({comparison}:{comparison:Arch
       <div className="comparison-implication"><Info size={16}/><p><b>{view==="before"?"Constraint to notice":"New trade-off to manage"}:</b> {view==="before"?comparison.before.constraint:comparison.after.tradeoff}</p></div>
     </div>
     <p className="comparison-decision"><b>Design insight:</b> {comparison.decision}</p>
-    <p className="muted-note">Teaching abstraction based on the cited public case study, not a reproduction of the organization's internal architecture diagram.</p>
+    <p className="muted-note">Teaching abstraction based on the cited public case study, not a reproduction of the organization&apos;s internal architecture diagram.</p>
   </section>;
 }
