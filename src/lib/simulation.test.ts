@@ -15,4 +15,6 @@ it("amplifies incoming traffic when retries are enabled",()=>{const r=simulate({
 it("detects a database bottleneck independently of app capacity",()=>expect(simulate({...base,databaseCapacityOpsPerSecond:1000}).state).toBe("overloaded"));
 it("estimates backlog while autoscaling is delayed",()=>{const r=simulate({...base,requestsPerSecond:12000,autoscalingDelaySeconds:60});expect(r.estimatedBacklogDuringScaleOut).toBe(270000);expect(r.estimatedBacklogAfterScaleOut).toBe(45000);});
 it("models a correlated zone failure as a loss of multiple instances",()=>{const r=simulate({...base,correlatedZoneFailure:true});expect(r.healthyInstances).toBe(1);expect(r.state).toBe("degraded");});
+it("withholds stable latency percentiles when the database is saturated",()=>{const r=simulate({...base,databaseCapacityOpsPerSecond:1000});expect(r.estimatedP95LatencyMs).toBeNull();expect(r.state).toBe("overloaded");});
+it("uses cache-miss traffic to estimate database utilization",()=>{const r=simulate({...base,lessonId:"caching-cdn",requestsPerSecond:1000,cacheHitRate:.9,databaseCapacityOpsPerSecond:1000});expect(r.estimatedDatabaseUtilization).toBeCloseTo(.1);});
 });
