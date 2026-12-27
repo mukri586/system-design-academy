@@ -88,3 +88,5 @@
 .topic-primer-footer ul{display:flex;flex-wrap:wrap;gap:7px 18px;margin:9px 0 0;padding-left:16px;color:#748398;font-size:9px;line-height:1.6}
 @media(max-width:760px){.topic-primer{padding:16px}.topic-primer-grid{grid-template-columns:1fr 1fr}.topic-primer-grid .topic-primer-example{grid-column:1/-1}}
 @media(max-width:520px){.topic-primer-heading{flex-direction:column}.topic-primer-grid{grid-template-columns:1fr}.topic-primer-grid .topic-primer-example{grid-column:auto}.topic-primer-footer ul{display:grid;gap:5px}}
+
+/* Detailed concept explorer styles */
