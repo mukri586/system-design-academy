@@ -8,7 +8,7 @@ const healthy=ids.filter(id=>!input.failedNodes.includes(id)).length,total=ids.l
 const utilization=input.lessonId==="load-balancing"&&healthy?per/Math.max(1,input.perInstanceCapacity):null;
 const effectiveConsumers=input.consumerCount*(healthy/Math.max(1,total));
 const queue=input.lessonId==="message-queues"?Math.max(0,input.requestsPerSecond-effectiveConsumers*input.serviceRatePerConsumer):null;
-const origin=input.lessonId==="caching-cdn"?input.requestsPerSecond*(input.failedNodes.includes("cache")?1:1-clamp(input.cacheHitRate,0,1)):null;
+const origin=input.lessonId==="caching-cdn"?Math.round(input.requestsPerSecond*(input.failedNodes.includes("cache")?1:1-clamp(input.cacheHitRate,0,1))):null;
 let state:"healthy"|"degraded"|"unavailable"|"overloaded"=healthy===0?(input.lessonId==="message-queues"?"overloaded":input.lessonId==="caching-cdn"||input.lessonId==="replication-sharding"?"degraded":"unavailable"):healthy<total?"degraded":"healthy";
 if((utilization!==null&&utilization>1)||(queue!==null&&queue>0))state=input.lessonId==="message-queues"?"overloaded":healthy===0?"unavailable":"overloaded";
 let explanation=state==="unavailable"?"No modeled serving instances remain healthy. Requests cannot be served.":state==="degraded"?"Some instances are unavailable. Traffic is concentrated on the remaining healthy instances.":state==="overloaded"?"The modeled arrival rate exceeds configured serving capacity. Backlogs or latency would rise unless load is shed or capacity is added.":"All modeled components are available. Watch downstream dependencies as load increases.";
