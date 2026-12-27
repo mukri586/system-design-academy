@@ -81,3 +81,29 @@ Important interpretation:
 - Retry behavior is represented as a fixed extra-attempt fraction. Real retry systems need timeouts, exponential backoff, jitter, budgets, and idempotency.
 - Correlated failure is represented by removing half of the remaining modeled instances; real zone/region failure domains must be modeled from deployment topology.
 - Database operations per request and database capacity are simplified constants. Query mix, locks, connection pools, replication lag, and storage I/O are not simulated.
+
+## Architecture Playground
+
+Open `/playground` to build a learner-authored service graph:
+- Drag or click components from the library: clients, CDN, API gateway, rate limiter, authentication, services, circuit breakers, cache, idempotency store, queue, workers, database, and object storage.
+- Reposition nodes, connect directed edges, inspect and rename components, inject failures, and remove nodes.
+- Configure incoming traffic, rate-limit quota, duplicate retry share, and cache hit rate.
+- Run a deterministic teaching model showing accepted and rejected requests, deduplicated operations, origin load, queue backlog, estimated response time, and failure state.
+- Save the current graph to browser-local storage. No account or server-side persistence is required.
+
+The playground simulation is intentionally a learning approximation. It does not yet infer execution order from graph topology, simulate packet-level network behavior, or produce deployment-ready infrastructure. The graph communicates intended architecture; the current model uses component presence and configured workload to illustrate selected bottlenecks and failure semantics.
+
+## Expanded curriculum
+
+The academy now includes additional guided labs for:
+- Rate limiting and traffic shaping (token bucket, quotas, burst control).
+- Idempotency and safe retries (idempotency keys, atomic claims, replay behavior).
+- Retries, timeouts and backpressure (deadlines, exponential backoff, jitter, retry budgets).
+- Circuit breakers and bulkheads (closed/open/half-open, isolation, fallbacks).
+- Distributed locks and leases (expiry, fencing tokens, stale owners).
+- Service discovery and configuration (registries, DNS caching, health propagation).
+- Consistency, quorum and CAP trade-offs (strong, eventual, read-your-writes).
+- Observability (logs, metrics, distributed traces, SLIs and SLOs).
+- Authentication, authorization and tokens (OAuth/OIDC, scopes, issuer/audience validation, least privilege).
+
+Each concept includes a visual architecture, real-world example, alternatives, failure modes, and a design prompt with TPM and developer learning outcomes.
