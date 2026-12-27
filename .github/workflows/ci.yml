@@ -16,6 +16,10 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm audit --omit=dev --audit-level=high
+      - name: Report all dependency advisories
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'const report = require("./npm-audit.json"); for (const [name, issue] of Object.entries(report.vulnerabilities ?? {})) console.log(name + ": " + issue.severity + "; direct=" + issue.isDirect + "; fix=" + JSON.stringify(issue.fixAvailable));'
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
