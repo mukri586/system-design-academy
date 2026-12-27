@@ -2,9 +2,10 @@
 import Link from "next/link";
 import {useEffect,useMemo,useState,type DragEvent} from "react";
 import {ArrowLeft,ArrowRight,Check,ChevronRight,CircleAlert,Play,Plus,RotateCcw,Save,Trash2,X} from "lucide-react";
-type Kind="client"|"gateway"|"rate-limiter"|"service"|"cache"|"queue"|"worker"|"database"|"idempotency"|"circuit-breaker"|"auth"|"cdn"|"object-store";
+import {simulatePlayground,type PlaygroundNode,type PlaygroundKind} from "@/lib/playground-simulation";
+type Kind=PlaygroundKind;
 type CatalogItem={kind:Kind;label:string;description:string;capacity:number};
-type GraphNode={id:string;kind:Kind;label:string;x:number;y:number;failed:boolean};
+type GraphNode=PlaygroundNode;
 type Edge={from:string;to:string};
 const catalog:CatalogItem[]=[
 {kind:"client",label:"Client",description:"Web, mobile or service caller",capacity:10000},
@@ -32,31 +33,7 @@ const makeId=()=>`node-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
 export default function Playground(){
 const [nodes,setNodes]=useState<GraphNode[]>(initial),[edges,setEdges]=useState<Edge[]>(initialEdges),[selected,setSelected]=useState<string|null>(null),[connectFrom,setConnectFrom]=useState<string|null>(null),[traffic,setTraffic]=useState(1800),[quota,setQuota]=useState(1200),[duplicateRate,setDuplicateRate]=useState(8),[cacheHit,setCacheHit]=useState(65),[running,setRunning]=useState(false),[saved,setSaved]=useState(false);
 useEffect(()=>{try{const raw=localStorage.getItem("sda-playground-design");if(raw){const parsed=JSON.parse(raw) as {nodes:GraphNode[];edges:Edge[]};if(Array.isArray(parsed.nodes)&&Array.isArray(parsed.edges)){setNodes(parsed.nodes);setEdges(parsed.edges);}}}catch{/* local design is optional */}},[]);
-const result=useMemo(()=>{
-const active=nodes.filter(n=>!n.failed),has=(kind:Kind)=>nodes.some(n=>n.kind===kind),healthy=(kind:Kind)=>nodes.filter(n=>n.kind===kind&&!n.failed).length;
-const rateLimit=has("rate-limiter")&&healthy("rate-limiter")>0?Math.min(traffic,quota):traffic;
-const accepted=Math.max(0,rateLimit),deduped=has("idempotency")?accepted*duplicateRate/100:0;
-const effective=Math.max(0,accepted-deduped);
-const cacheOffload=has("cache")&&healthy("cache")>0?effective*cacheHit/100:0;
-const origin=effective-cacheOffload;
-const workers=nodes.filter(n=>n.kind==="worker"&&!n.failed).length;
-const dbs=nodes.filter(n=>n.kind==="database"&&!n.failed).length;
-const services=nodes.filter(n=>n.kind==="service"&&!n.failed).length;
-const hasBreaker=has("circuit-breaker");
-const downstreamFailed=nodes.some(n=>n.failed&&(n.kind==="database"||n.kind==="service"||n.kind==="worker"));
-const breakerOpen=hasBreaker&&downstreamFailed;
-const serviceCapacity=has("service")?services*2500:Infinity;
-const databaseCapacity=has("database")?dbs*1800:Infinity;
-const workerCapacity=has("worker")?workers*900:Infinity;
-const servingCapacity=Math.min(serviceCapacity,databaseCapacity,workerCapacity);
-const processable=breakerOpen?0:Math.min(origin,servingCapacity);
-const rejected=traffic-accepted;
-const deduplicated=deduped;
-const queueBacklog=has("queue")?Math.max(0,origin-(workers?workerCapacity:0)):0;
-const latency=breakerOpen?null:Math.round(35+nodes.length*11+(queueBacklog>0?Math.min(150,queueBacklog/Math.max(1,traffic)*100):0)+(servingCapacity<origin?Math.min(250,origin/Math.max(1,servingCapacity)*60):0));
-const state=breakerOpen?"blocked":rejected>0||queueBacklog>0||processable<origin?"degraded":"healthy";
-return {accepted,effective,processable,rejected,deduplicated,origin,queueBacklog,latency,state,breakerOpen,active:active.length,total:nodes.length,capacity:Number.isFinite(servingCapacity)?servingCapacity:0};
-},[nodes,traffic,quota,duplicateRate,cacheHit]);
+const result=useMemo(()=>simulatePlayground(nodes,{traffic,quota,duplicateRate,cacheHit}),[nodes,traffic,quota,duplicateRate,cacheHit]);
 const addNode=(item:CatalogItem,x=120,y=80)=>{const node:GraphNode={id:makeId(),kind:item.kind,label:item.label,x,y,failed:false};setNodes(current=>[...current,node]);setSelected(node.id);setSaved(false);};
 const onDrop=(e:DragEvent<HTMLDivElement>)=>{e.preventDefault();const kind=e.dataTransfer.getData("application/sda-kind") as Kind;const item=catalog.find(x=>x.kind===kind);if(!item)return;const rect=e.currentTarget.getBoundingClientRect();addNode(item,Math.max(10,Math.min(rect.width-190,e.clientX-rect.left-75)),Math.max(10,e.clientY-rect.top-30));};
 const dragNode=(e:React.DragEvent<HTMLDivElement>,id:string)=>{e.dataTransfer.setData("application/sda-node",id);e.dataTransfer.effectAllowed="move";};
