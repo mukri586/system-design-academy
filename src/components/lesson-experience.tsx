@@ -8,6 +8,7 @@ import {caseStudies} from "@/data/lesson-case-studies";
 import {architectureComparisons} from "@/data/architecture-comparisons";
 import ArchitectureComparisonView from "@/components/architecture-comparison-view";
 import TopicPrimer from "@/components/topic-primer";
+import ConceptExplorer from "@/components/concept-explorer";
 export default function LessonExperience({lessonId}:{lessonId:string}){
 const lesson=lessons.find(x=>x.id===lessonId)??lessons[0];const caseStudy=caseStudies[lesson.id];const architectureComparison=architectureComparisons[lesson.id];const [answer,setAnswer]=useState<number|null>(null);const [completed,setCompleted]=useState(false);
 useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem("sda-completed-lessons")??"[]") as string[];setCompleted(saved.includes(lesson.id));}catch{setCompleted(false);}},[lesson.id]);
@@ -16,6 +17,7 @@ return <main className="lesson-page"><header className="topbar"><Link className=
 <div className="shell lesson-content"><Link href="/" className="back-link"><ArrowLeft size={14}/> All learning modules</Link>
 <div className="lesson-title-row"><div><div className="eyebrow">{lesson.category.toUpperCase()} · {lesson.level.toUpperCase()}</div><h1>{lesson.title}</h1><p>{lesson.description}</p></div><span className="lesson-pill">Interactive lesson · {lesson.duration}</span></div>
 <TopicPrimer lessonId={lesson.id}/>
+<ConceptExplorer lessonId={lesson.id}/>
 <ArchitectureLab lessonId={lesson.id}/>
 {caseStudy&&<section className="lesson-notes case-study-section" aria-labelledby="case-study-title">
 <div className="eyebrow">PUBLICLY DOCUMENTED EXAMPLE</div>
