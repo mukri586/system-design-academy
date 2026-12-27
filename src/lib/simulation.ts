@@ -50,8 +50,9 @@ export function simulate(input:SimulationInput):SimulationResult{
   const databaseLoadRate=isCache?(origin??effectiveArrivalRate):effectiveArrivalRate;
   const databaseUtilization=databaseLoadRate*databaseOpsPerRequest/databaseCapacity;
   const serviceTimeMs=clamp(finite(input.baseServiceTimeMs,40),1,10000);
-  const stable=utilization!==null&&utilization<1;
-  const meanResponseMs=stable?serviceTimeMs/(1-utilization):null;
+  const latencyBottleneck=Math.max(utilization??0,databaseUtilization);
+  const stable=utilization!==null&&utilization<1&&databaseUtilization<1;
+  const meanResponseMs=stable?serviceTimeMs/(1-latencyBottleneck):null;
   const p50=meanResponseMs===null?null:meanResponseMs*Math.LN2;
   const p95=meanResponseMs===null?null:meanResponseMs*Math.log(20);
   const p99=meanResponseMs===null?null:meanResponseMs*Math.log(100);
