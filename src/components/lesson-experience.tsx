@@ -5,8 +5,10 @@ import {ArrowLeft,BookOpen,CheckCircle2,Code2,Compass,Lightbulb,ShieldCheck} fro
 import ArchitectureLab from "@/components/architecture-lab";
 import {lessons,type Track} from "@/data/lessons";
 import {caseStudies} from "@/data/lesson-case-studies";
+import {architectureComparisons} from "@/data/architecture-comparisons";
+import ArchitectureComparisonView from "@/components/architecture-comparison-view";
 export default function LessonExperience({lessonId}:{lessonId:string}){
-const lesson=lessons.find(x=>x.id===lessonId)??lessons[0];const caseStudy=caseStudies[lesson.id];const [track,setTrack]=useState<Track>("TPM");const [answer,setAnswer]=useState<number|null>(null);const [completed,setCompleted]=useState(false);
+const lesson=lessons.find(x=>x.id===lessonId)??lessons[0];const caseStudy=caseStudies[lesson.id];const architectureComparison=architectureComparisons[lesson.id];const [track,setTrack]=useState<Track>("TPM");const [answer,setAnswer]=useState<number|null>(null);const [completed,setCompleted]=useState(false);
 useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem("sda-completed-lessons")??"[]") as string[];setCompleted(saved.includes(lesson.id));}catch{setCompleted(false);}},[lesson.id]);
 const chooseAnswer=(index:number)=>{setAnswer(index);if(index===1){setCompleted(true);try{const saved=JSON.parse(localStorage.getItem("sda-completed-lessons")??"[]") as string[];localStorage.setItem("sda-completed-lessons",JSON.stringify([...new Set([...saved,lesson.id])]));}catch{/* Local progress is best-effort only. */}}};
 return <main className="lesson-page"><header className="topbar"><Link className="brand" href="/"><span className="brand-mark">⌘</span><span>system design <b>academy</b></span></Link><div className="lesson-header-actions"><button className={track==="TPM"?"track-choice active":"track-choice"} onClick={()=>setTrack("TPM")}><Compass size={14}/> TPM</button><button className={track==="Developer"?"track-choice active":"track-choice"} onClick={()=>setTrack("Developer")}><Code2 size={14}/> Developer</button></div></header>
@@ -17,6 +19,7 @@ return <main className="lesson-page"><header className="topbar"><Link className=
 <div className="eyebrow">PUBLICLY DOCUMENTED EXAMPLE</div>
 <h2 id="case-study-title">Real-world case study: {caseStudy.organization}</h2>
 <h3>{caseStudy.headline}</h3>
+{architectureComparison&&<ArchitectureComparisonView comparison={architectureComparison}/> }
 <div className="lesson-notes">
 <article className="lesson-note-card"><div className="note-heading">Before · The challenge</div><p>{caseStudy.before}</p></article>
 <article className="lesson-note-card"><div className="note-heading">The architectural change</div><p>{caseStudy.change}</p></article>
