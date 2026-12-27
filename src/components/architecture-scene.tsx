@@ -7,7 +7,7 @@ const palette:Record<string,string>={client:"#93c5fd",gateway:"#7da9ee",service:
 function Node({data,failed,selected,onSelect}:{data:ArchitectureNode;failed:boolean;selected:boolean;onSelect:(id:string)=>void}){
 const color=failed?"#cbd5e1":palette[data.kind];
 return <group position={data.position} onClick={e=>{e.stopPropagation();onSelect(data.id);}}>
-<mesh><boxGeometry args={[1.25,.7,.64]}/><meshStandardMaterial color={color} roughness={.45} emissive={selected?"#dbeafe":"#000000"} emissiveIntensity={selected?.45:0}/></mesh>
+<mesh><boxGeometry args={[1.25,.7,.64]}/><meshStandardMaterial color={color} roughness={.45} emissive={selected?"#dbeafe":"#000000"} emissiveIntensity={selected ? 0.45 : 0}/></mesh>
 <mesh position={[0,0,.33]}><boxGeometry args={[.88,.28,.025]}/><meshStandardMaterial color="#f8fbff"/></mesh>
 <Html position={[0,-.62,0]} center distanceFactor={10} style={{pointerEvents:"none",whiteSpace:"nowrap",color:"#34445b",fontSize:"11px",fontWeight:700,textAlign:"center"}}>{data.label}<div style={{fontSize:"9px",fontWeight:500,color:"#74839a"}}>{failed?"Offline":data.subtitle}</div></Html></group>;
 }
