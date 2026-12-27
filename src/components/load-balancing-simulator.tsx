@@ -12,7 +12,13 @@ const RoutingScene = dynamic(() => import("@/components/load-balancing-scene"), 
 type ScaleMode = "vertical" | "horizontal";
 type RoutingAlgorithm = "round-robin" | "weighted" | "least-connections" | "consistent-hash";
 
-function consistentHashTarget(request: number, available: number[]) {\n  const ring = available.flatMap(server => Array.from({length: 16}, (_, vnode) => ({server, position: Math.imul(server * 16 + vnode + 1, 2654435761) >>> 0}))).sort((a, b) => a.position - b.position);\n  const key = Math.imul(request + 1, 2246822519) >>> 0;\n  return (ring.find(node => node.position >= key) ?? ring[0]).server;\n}\n\nconst algorithms: {id: RoutingAlgorithm; label: string; detail: string}[] = [
+function consistentHashTarget(request: number, available: number[]) {
+  const ring = available.flatMap(server => Array.from({length: 16}, (_, vnode) => ({server, position: Math.imul(server * 16 + vnode + 1, 2654435761) >>> 0}))).sort((a, b) => a.position - b.position);
+  const key = Math.imul(request + 1, 2246822519) >>> 0;
+  return (ring.find(node => node.position >= key) ?? ring[0]).server;
+}
+
+const algorithms: {id: RoutingAlgorithm; label: string; detail: string}[] = [
   {id: "round-robin", label: "Round robin", detail: "Cycles through healthy instances in order. Best when instances have similar capacity and requests have similar cost."},
   {id: "weighted", label: "Weighted", detail: "Sends a larger share to higher-capacity instances. Useful for mixed instance sizes and gradual canary rollouts."},
   {id: "least-connections", label: "Least connections", detail: "Chooses the instance with the lowest simulated active-request count. A real load balancer needs live connection or load signals, and protocol details can affect how useful that signal is."},
