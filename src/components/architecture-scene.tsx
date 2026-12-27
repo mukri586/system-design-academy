@@ -4,7 +4,7 @@ import {Html,Line,OrbitControls} from "@react-three/drei";
 import {useMemo,useRef} from "react";
 import type {Mesh} from "three";
 import {type ArchitectureDefinition,type ArchitectureNode} from "@/data/architectures";
-const palette:Record<string,string>={client:"#93c5fd",gateway:"#7da9ee",service:"#68c7b5",database:"#b8a7ec",queue:"#f2c47c",cache:"#8bcbd1",cdn:"#a9b9ef",worker:"#8fc8a8"};
+const palette:Record<string,string>={client:"#93c5fd",gateway:"#7da9ee",service:"#68c7b5",database:"#b8a7ec",queue:"#f2c47c",cache:"#8bcbd1",cdn:"#a9b9ef",worker:"#8fc8a8","rate-limiter":"#f2b36f",idempotency:"#9b9be8","circuit-breaker":"#e89b9b",auth:"#a5b6ef",registry:"#82c8bd",lock:"#d6b27d",observability:"#8ca9d8"};
 function Packet({from,to,offset}:{from:[number,number,number];to:[number,number,number];offset:number}){
 const ref=useRef<Mesh>(null!);
 useFrame(({clock})=>{const t=(clock.elapsedTime*.28+offset)%1;ref.current.position.set(from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t,from[2]+(to[2]-from[2])*t+.12);});
