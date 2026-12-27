@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "System Design Academy",
   description: "Learn system design through interactive architecture labs and realistic simulations.",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
