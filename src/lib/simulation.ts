@@ -27,7 +27,7 @@ const clamp=(v:number,min:number,max:number)=>Math.min(max,Math.max(min,v));
 const finite=(v:number|undefined,fallback:number)=>Number.isFinite(v)?v as number:fallback;
 /** Explainable steady-state teaching model. Not a production capacity estimator. */
 export function simulate(input:SimulationInput):SimulationResult{
-  const ids=input.lessonId==="load-balancing"?["app-a","app-b","app-c"]:input.lessonId==="message-queues"?["worker-a","worker-b"]:input.lessonId==="microservices"?["users","orders","payments"]:input.lessonId==="replication-sharding"?["replica1","replica2"]:["cache"];
+  const ids=input.lessonId==="load-balancing"?["app-a","app-b","app-c"]:input.lessonId==="message-queues"?["worker-a","worker-b"]:input.lessonId==="microservices"?["users","orders","payments"]:input.lessonId==="replication-sharding"?["replica1","replica2"]:input.lessonId==="rate-limiting"?["limiter","service"]:input.lessonId==="idempotency"?["dedupe-store","payment"]:input.lessonId==="retries-backoff"?["queue","worker"]:input.lessonId==="circuit-breakers"?["breaker","pool","dependency"]:input.lessonId==="distributed-locks"?["lock","store"]:input.lessonId==="service-discovery"?["registry","resolver","instances"]:input.lessonId==="consistency-models"?["primary","replica","quorum"]:input.lessonId==="observability"?["collector","metrics","traces"]:input.lessonId==="authn-authz"?["identity","policy"]:["cache"];
   const total=ids.length;
   let healthy=ids.filter(id=>!input.failedNodes.includes(id)).length;
   if(input.correlatedZoneFailure)healthy=Math.max(0,healthy-Math.ceil(healthy/2));
