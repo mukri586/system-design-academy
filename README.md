@@ -1,10 +1,10 @@
 # System Design Academy
 
-An interactive system design learning platform for TPMs and developers. Learn by exploring architecture, tracing requests, injecting failures, and comparing design trade-offs.
+An interactive system design learning platform for anyone who designs, builds, or operates software systems. Learn by exploring architecture, tracing requests, injecting failures, and comparing design trade-offs.
 
 ## What is implemented
 
-- Responsive light-theme learning dashboard with TPM and Developer learning tracks.
+- Responsive light-theme learning dashboard with one unified learning path.
 - Five interactive architecture labs: load balancing, database replication/sharding, message queues, caching/CDN, and microservices/API gateways.
 - Reusable, data-driven Three.js / React Three Fiber architecture renderer.
 - Animated request/event packets, selectable components, component explanations, and failure injection.
@@ -106,4 +106,4 @@ The academy now includes additional guided labs for:
 - Observability (logs, metrics, distributed traces, SLIs and SLOs).
 - Authentication, authorization and tokens (OAuth/OIDC, scopes, issuer/audience validation, least privilege).
 
-Each concept includes a visual architecture, real-world example, alternatives, failure modes, and a design prompt with TPM and developer learning outcomes.
+Each concept includes a visual architecture, real-world example, alternatives, failure modes, and a design prompt with integrated architecture, delivery, operational, and implementation learning outcomes.
