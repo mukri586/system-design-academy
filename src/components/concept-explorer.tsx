@@ -4,7 +4,8 @@ import {useState} from "react";
 import {BookOpen,CheckCircle2,ChevronRight,Compass,Lightbulb,RotateCcw} from "lucide-react";
 import {conceptModules} from "@/data/concept-modules";
 import {architectures} from "@/data/architectures";
-const ArchitectureScene=dynamic(()=>import("@/components/architecture-scene"),{ssr:false,loading:()=> <div className="concept-model-loading">Loading interactive 3D concept model…</div>});\nconst LoadBalancingSimulator=dynamic(()=>import("@/components/load-balancing-simulator"),{ssr:false,loading:()=> <div className="concept-model-loading">Loading interactive routing simulator…</div>});
+const ArchitectureScene=dynamic(()=>import("@/components/architecture-scene"),{ssr:false,loading:()=> <div className="concept-model-loading">Loading interactive 3D concept model…</div>});
+const LoadBalancingSimulator=dynamic(()=>import("@/components/load-balancing-simulator"),{ssr:false,loading:()=> <div className="concept-model-loading">Loading interactive routing simulator…</div>});
 export default function ConceptExplorer({lessonId}:{lessonId:string}){
  const conceptModule=conceptModules[lessonId];const architecture=architectures[lessonId]??architectures["load-balancing"];
  const [active,setActive]=useState(0);const [selectedNode,setSelectedNode]=useState(architecture.nodes[0]?.id??"");
