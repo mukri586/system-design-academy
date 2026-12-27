@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
-import {ArrowRight,BookOpen,Boxes,CheckCircle2,Clock3,Code2,Compass,Layers3,Search,ShieldCheck,Sparkles,Target,Users} from "lucide-react";
+import {ArrowRight,Boxes,CheckCircle2,Clock3,Code2,Compass,Layers3,Search,ShieldCheck,Sparkles,Target,Users} from "lucide-react";
 import {lessons,type Track} from "@/data/lessons";
 export default function HomePage(){
 const [track,setTrack]=useState<Track>("TPM"),[query,setQuery]=useState(""),[completed,setCompleted]=useState<string[]>([]);
