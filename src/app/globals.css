@@ -29,3 +29,8 @@
 
 .progress-strip{display:flex;align-items:center;gap:28px;padding:0 0 66px}.progress-strip>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:190px}.progress-strip b{font:700 12px Manrope,sans-serif}.progress-strip span{font-size:10px;color:#7b899a}.progress-track{height:7px;flex:1;background:#edf1f6;border-radius:10px;overflow:hidden}.progress-track span{display:block;height:100%;background:#5b91df;border-radius:10px;transition:width .25s}.completion-tag{margin-left:6px;padding:4px 7px;border-radius:20px;background:#e4f6f1;color:#278c79;font:700 9px "DM Sans",sans-serif}.design-label{display:block;font-size:10px;font-weight:700;color:#64748b;margin:14px 0 6px}.design-notes{width:100%;resize:vertical;border:1px solid #dfe7f0;border-radius:7px;padding:10px;font:11px/1.6 "DM Sans",sans-serif;color:#34445b;outline-color:#8ab0e7}.learning-info h4{font:700 11px Manrope,sans-serif;margin:15px 0 7px}.learning-info ul{padding-left:18px;color:#66768b;font-size:10px;line-height:1.7}
 @media(max-width:650px){.progress-strip{padding-bottom:45px;align-items:stretch;flex-direction:column;gap:12px}.progress-track{flex:none}}
+
+/* Next-phase simulator controls and transparent model assumptions */
+.correlated-toggle{display:flex;align-items:center;gap:8px;color:#596b82;font-size:10px;font-weight:700}.correlated-toggle input{accent-color:#3978df;width:14px;height:14px}
+.assumption-details{margin-top:11px;border-top:1px solid #e8eef5;padding-top:9px}.assumption-details summary{cursor:pointer;color:#53677f;font-size:9px;font-weight:700}.assumption-details ul{padding-left:15px;margin:8px 0 2px;color:#7a899c;font-size:9px;line-height:1.55}.assumption-details li{margin:4px 0}
+.metric-list div b{font-variant-numeric:tabular-nums}
