@@ -12,11 +12,11 @@ const RoutingScene = dynamic(() => import("@/components/load-balancing-scene"), 
 type ScaleMode = "vertical" | "horizontal";
 type RoutingAlgorithm = "round-robin" | "weighted" | "least-connections" | "consistent-hash";
 
-const algorithms: {id: RoutingAlgorithm; label: string; detail: string}[] = [
+function consistentHashTarget(request: number, available: number[]) {\n  const ring = available.flatMap(server => Array.from({length: 16}, (_, vnode) => ({server, position: Math.imul(server * 16 + vnode + 1, 2654435761) >>> 0}))).sort((a, b) => a.position - b.position);\n  const key = Math.imul(request + 1, 2246822519) >>> 0;\n  return (ring.find(node => node.position >= key) ?? ring[0]).server;\n}\n\nconst algorithms: {id: RoutingAlgorithm; label: string; detail: string}[] = [
   {id: "round-robin", label: "Round robin", detail: "Cycles through healthy instances in order. Best when instances have similar capacity and requests have similar cost."},
   {id: "weighted", label: "Weighted", detail: "Sends a larger share to higher-capacity instances. Useful for mixed instance sizes and gradual canary rollouts."},
-  {id: "least-connections", label: "Least connections", detail: "Chooses the healthy instance with the fewest active requests. Helpful when request durations vary."},
-  {id: "consistent-hash", label: "Consistent hashing", detail: "Maps a stable request key to an instance to preserve locality. A failed node remaps only part of the key space."},
+  {id: "least-connections", label: "Least connections", detail: "Chooses the instance with the lowest simulated active-request count. A real load balancer needs live connection or load signals, and protocol details can affect how useful that signal is."},
+  {id: "consistent-hash", label: "Consistent hashing", detail: "Maps a stable request key onto a hash ring. When a node leaves, only keys that mapped to that node move to the next healthy node."},
 ];
 
 export default function LoadBalancingSimulator() {
@@ -46,7 +46,7 @@ export default function LoadBalancingSimulator() {
       } else if (algorithm === "least-connections") {
         target = available.reduce((best, candidate) => values[candidate] < values[best] ? candidate : best, available[0]);
       } else if (algorithm === "consistent-hash") {
-        target = available[(request * 7 + Math.floor(request / 5)) % available.length];
+        target = consistentHashTarget(request, available);
       }
       values[target] += 1;
     }
