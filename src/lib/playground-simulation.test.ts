@@ -8,7 +8,7 @@ const graph=(middle:PlaygroundNode[]=[]):{nodes:PlaygroundNode[];edges:Playgroun
  return {nodes,edges:chain};
 };
 describe("architecture playground simulation",()=>{
- it("propagates traffic through the connected graph",()=>{const g=graph();const r=simulatePlayground(g.nodes,{traffic:1000,quota:300,duplicateRate:0,cacheHit:0},g.edges);expect(r.valid??r.errors.length===0).toBe(true);expect(r.byNode.database.incoming).toBe(1000);});
+ it("propagates traffic through the connected graph",()=>{const g=graph();const r=simulatePlayground(g.nodes,{traffic:1000,quota:300,duplicateRate:0,cacheHit:0},g.edges);expect(r.errors).toHaveLength(0);expect(r.byNode.database.incoming).toBe(1000);});
  it("applies a rate limit on the connected request path",()=>{const g=graph([node("limit","rate-limiter")]);const r=simulatePlayground(g.nodes,{traffic:1000,quota:300,duplicateRate:0,cacheHit:0},g.edges);expect(r.accepted).toBe(300);expect(r.rejected).toBe(700);});
  it("deduplicates repeated operations on the connected path",()=>{const g=graph([node("idem","idempotency")]);const r=simulatePlayground(g.nodes,{traffic:1000,quota:1000,duplicateRate:20,cacheHit:0},g.edges);expect(r.deduplicated).toBe(200);});
  it("propagates a failed service to downstream nodes",()=>{const g=graph();const nodes=g.nodes.map(n=>n.id==="service"?{...n,failed:true}:n);const r=simulatePlayground(nodes,{traffic:1000,quota:1000,duplicateRate:0,cacheHit:0},g.edges);expect(r.byNode.database.incoming).toBe(0);});
