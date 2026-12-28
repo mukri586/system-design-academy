@@ -109,6 +109,10 @@ The academy now includes additional guided labs for:
 Each concept includes a visual architecture, real-world example, alternatives, failure modes, and a design prompt with integrated architecture, delivery, operational, and implementation learning outcomes.
 
 
+## AI System Design Mentor (M7)
+
+Open `/mentor` for guided coaching across requirements, scale estimates, architecture, deep dives and design review. Configure `OPENAI_API_KEY` as a server-side Vercel environment variable to enable live coaching; optionally set `OPENAI_MODEL` (defaults to `gpt-4.1-mini`). The key is never exposed to the browser. Learner notes are sent to the provider only when feedback is requested and are not stored in an academy account. See `docs/m7-ai-system-design-mentor.md` for security and deployment details.
+
 ## Advanced Design Studio (M1–M5)
 
 Open `/studio` for the first integrated advanced-learning experience:
