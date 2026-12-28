@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import {useMemo,useState} from "react";
-import {ArrowLeft,ArrowRight,BookOpen,BrainCircuit,ChartNoAxesCombined,CheckCircle2,ChevronRight,Clock3,Play,RefreshCw,ShieldAlert,Workflow} from "lucide-react";
+import {useMemo,useState,type CSSProperties} from "react";
+import {ArrowRight,BrainCircuit,ChartNoAxesCombined,ChevronRight,ShieldAlert,Workflow} from "lucide-react";
 type Tab="labs"|"interview"|"operations";
 const questions=[
 {title:"Design a URL shortener",level:"Foundation",prompt:"Design a service that turns long URLs into short links and redirects users reliably.",clarify:["Expected create and redirect traffic?","Do links expire?","Custom aliases and abuse reporting?","What availability and latency targets matter?"],hints:["Separate the write path from the read-heavy redirect path.","Choose an ID strategy and discuss collision handling.","Cache hot redirects; protect the origin from cache misses."],rubric:["Clarifies requirements and scale","Defines API and data model","Explains ID generation and collision strategy","Handles cache, availability and abuse","States trade-offs clearly"]},
@@ -43,6 +43,6 @@ export default function StudioPage(){
  <div style={{display:"flex",gap:12,alignItems:"center",marginTop:24,color:"#78879a",fontSize:13}}><ShieldAlert size={16}/> Models are intentionally simplified for learning. Validate real designs with workload data, tests and operational evidence.</div>
  </div></main>
 }
-const plainButton:React.CSSProperties={display:"inline-flex",alignItems:"center",gap:6,border:"1px solid #dce4ef",background:"#fff",color:"#45617f",borderRadius:9,padding:"9px 12px",fontWeight:650,cursor:"pointer"};
+const plainButton:CSSProperties={display:"inline-flex",alignItems:"center",gap:6,border:"1px solid #dce4ef",background:"#fff",color:"#45617f",borderRadius:9,padding:"9px 12px",fontWeight:650,cursor:"pointer"};
 const primaryButton:React.CSSProperties={display:"inline-flex",alignItems:"center",gap:8,border:0,background:"#3569b4",color:"#fff",borderRadius:9,padding:"11px 15px",fontWeight:700,cursor:"pointer"};
 function Control({label,value,min,max,suffix,onChange}:{label:string;value:number;min:number;max:number;suffix:string;onChange:(n:number)=>void}){return <label style={{display:"block",margin:"16px 0",color:"#465970",fontWeight:650}}>{label}<span style={{float:"right",color:"#557bb8"}}>{value}{suffix}</span><input type="range" min={min} max={max} value={value} onChange={e=>onChange(Number(e.target.value))} style={{display:"block",width:"100%",marginTop:10,accentColor:"#4c79bd"}}/></label>}
