@@ -17,7 +17,7 @@ An interactive system design learning platform for anyone who designs, builds, o
 - Installable PWA manifest, app icon, and service worker with an offline home-shell fallback.
 - Security response headers, sitemap/robots routes, and GitHub Actions validation workflow.
 
-## Tech stack
+## Interview Simulation (M13)\n\nOpen `/interview` to practice timed system design interviews for payment ledgers, multi-channel notifications, and real-time collaboration. Each scenario includes a five-phase interview flow, realistic interviewer follow-ups, note-taking, a weighted self-assessment rubric, calibration guidance, and browser-local session history. See `docs/m13-interview-simulation-engine.md`. Scores are self-assessments, not automated interviewer grades.\n\n## Tech stack
 
 - Next.js 15 App Router, React 19, TypeScript
 - Three.js, React Three Fiber 9, Drei 10
