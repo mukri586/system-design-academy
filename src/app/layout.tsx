@@ -4,7 +4,7 @@ import PwaRegister from "@/components/pwa-register";
 
 export const metadata: Metadata = {
   title: "System Design Academy",
-  description: "Learn system design through interactive architecture labs, realistic simulations and AI-powered coaching.",
+  description: "Learn system design through interactive architecture labs, realistic simulations, AI coaching and cross-device learner progress.",
   manifest: "/manifest.webmanifest",
 };
 
