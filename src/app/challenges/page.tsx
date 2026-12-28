@@ -54,7 +54,7 @@ export default function ChallengesPage() {
     if (!allAnswered) return;
     const last = stageIndex === challenge.stages.length - 1;
     const nextScore = correctTotal - score + stageCorrect;
-    updateProgress({ ...progress, [challenge.id]: { ...saved, stageIndex: last ? stageIndex : stageIndex + 1, completed: last, bestScore: Math.max(saved.bestScore, nextScore) } });
+    updateProgress({ ...progress, [challenge.id]: { ...saved, stageIndex: Math.max(saved.stageIndex, last ? stageIndex : stageIndex + 1), completed: saved.completed || last, bestScore: Math.max(saved.bestScore, nextScore) } });
     setShowResults(true);
   }
 
