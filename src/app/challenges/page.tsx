@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Award, CheckCircle2, CircleHelp, LockKeyhole, RotateCcw, Target, Trophy } from "lucide-react";
 import { designChallenges } from "@/data/design-challenges";
+import { getSupabaseBrowserClient } from "@/lib/supabase";
 
 type Progress = Record<string, { stageIndex: number; answers: Record<string, number>; completed: boolean; bestScore: number }>;
 const STORAGE_KEY = "sda-challenge-progress-v1";
+const CLOUD_PROGRESS_KEY = "m8-challenges";
 
 export default function ChallengesPage() {
   const [progress, setProgress] = useState<Progress>({});
@@ -14,6 +16,7 @@ export default function ChallengesPage() {
   const [stageIndex, setStageIndex] = useState(0);
   const [showResults, setShowResults] = useState(false);
   const [ready, setReady] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<"guest" | "syncing" | "synced" | "offline">("guest");
   const challenge = designChallenges.find((item) => item.id === selectedId) ?? designChallenges[0];
   const stage = challenge.stages[stageIndex];
   const saved = progress[challenge.id] ?? { stageIndex: 0, answers: {}, completed: false, bestScore: 0 };
@@ -25,16 +28,57 @@ export default function ChallengesPage() {
   const completedCount = designChallenges.filter((item) => progress[item.id]?.completed).length;
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setProgress(JSON.parse(raw) as Progress);
-    } catch { setProgress({}); }
-    setReady(true);
+    let active = true;
+    async function loadProgress() {
+      let local: Progress = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) local = JSON.parse(raw) as Progress;
+      } catch { local = {}; }
+      if (!active) return;
+      setProgress(local);
+      setReady(true);
+      const supabase = getSupabaseBrowserClient();
+      if (!supabase) { setSyncStatus("guest"); return; }
+      setSyncStatus("syncing");
+      try {
+        const { data: auth } = await supabase.auth.getUser();
+        if (!active || !auth.user) { setSyncStatus("guest"); return; }
+        const { data, error } = await supabase.from("learner_progress").select("payload").eq("user_id", auth.user.id).eq("progress_key", CLOUD_PROGRESS_KEY).maybeSingle();
+        if (error) throw error;
+        const remote = data?.payload && typeof data.payload === "object" ? data.payload as Progress : {};
+        const merged: Progress = { ...remote };
+        for (const [id, localItem] of Object.entries(local)) {
+          const remoteItem = merged[id];
+          if (!remoteItem) { merged[id] = localItem; continue; }
+          merged[id] = {
+            stageIndex: Math.max(remoteItem.stageIndex ?? 0, localItem.stageIndex ?? 0),
+            completed: Boolean(remoteItem.completed || localItem.completed),
+            bestScore: Math.max(remoteItem.bestScore ?? 0, localItem.bestScore ?? 0),
+            answers: { ...remoteItem.answers, ...localItem.answers },
+          };
+        }
+        if (!active) return;
+        setProgress(merged);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        const { error: saveError } = await supabase.from("learner_progress").upsert({ user_id: auth.user.id, progress_key: CLOUD_PROGRESS_KEY, payload: merged, updated_at: new Date().toISOString() }, { onConflict: "user_id,progress_key" });
+        if (saveError) throw saveError;
+        if (active) setSyncStatus("synced");
+      } catch { if (active) setSyncStatus("offline"); }
+    }
+    void loadProgress();
+    return () => { active = false; };
   }, []);
 
   function updateProgress(next: Progress) {
     setProgress(next);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* local persistence is best-effort */ }
+    const supabase = getSupabaseBrowserClient();
+    if (supabase) void supabase.auth.getUser().then(async ({ data }) => {
+      if (!data.user) return;
+      const { error } = await supabase.from("learner_progress").upsert({ user_id: data.user.id, progress_key: CLOUD_PROGRESS_KEY, payload: next, updated_at: new Date().toISOString() }, { onConflict: "user_id,progress_key" });
+      setSyncStatus(error ? "offline" : "synced");
+    });
   }
 
   function chooseChallenge(id: string) {
@@ -74,7 +118,7 @@ export default function ChallengesPage() {
   return <main style={{ minHeight: "100vh", background: "#f5f7fb", color: "#19283c" }}>
     <header style={{ minHeight: 66, background: "#fff", borderBottom: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "12px clamp(18px,4vw,64px)" }}>
       <Link href="/" style={{ color: "#263b56", textDecoration: "none", fontWeight: 750 }}>⌘ system design <b>academy</b></Link>
-      <Link href="/mentor" style={{ color: "#426db6", textDecoration: "none", fontWeight: 650 }}>AI Mentor <ArrowRight size={15} style={{ verticalAlign: "middle" }} /></Link>
+      <div style={{ display: "flex", gap: 16, alignItems: "center" }}><span style={{ color: syncStatus === "synced" ? "#25845c" : "#8190a3", fontSize: 11 }}>{syncStatus === "synced" ? "Cloud synced" : syncStatus === "syncing" ? "Syncing…" : syncStatus === "offline" ? "Local save · sync unavailable" : "Guest progress"}</span><Link href="/account" style={{ color: "#426db6", textDecoration: "none", fontWeight: 650 }}>Account</Link><Link href="/mentor" style={{ color: "#426db6", textDecoration: "none", fontWeight: 650 }}>AI Mentor <ArrowRight size={15} style={{ verticalAlign: "middle" }} /></Link></div>
     </header>
     <div style={{ maxWidth: 1220, margin: "0 auto", padding: "38px 20px 76px" }}>
       <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "#61748e", textDecoration: "none", fontSize: 13, fontWeight: 650 }}><ArrowLeft size={15} /> Academy home</Link>
