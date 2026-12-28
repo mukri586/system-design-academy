@@ -274,3 +274,117 @@
  .lb3d-metrics{grid-template-columns:1fr 1fr}
  .concept-navigation{flex-wrap:wrap}
 }
+
+
+/* Full lesson-page layout correction: prioritize a stable single-column reading flow */
+.lesson-page{overflow-x:clip}
+.lesson-content{width:min(1240px,calc(100% - 56px));max-width:1240px;margin-inline:auto;padding:34px 0 96px}
+.lesson-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;margin:0 0 30px}
+.lesson-title-row>div{min-width:0}
+.lesson-title-row .lesson-pill{margin-top:22px}
+.lesson-title-row h1{font-size:clamp(32px,3vw,44px);line-height:1.16;letter-spacing:-1.2px}
+.lesson-title-row p{font-size:15px;line-height:1.7;max-width:850px}
+.topic-primer,.concept-explorer{width:100%;margin:0 0 24px;padding:26px}
+.topic-primer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topic-primer-grid .topic-primer-example{grid-column:1/-1}
+.topic-primer-grid p{font-size:13px;line-height:1.7}
+.concept-explorer-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.concept-model-column{position:relative;top:auto;width:100%;min-width:0}
+.concept-model-scene,.concept-model-scene canvas{height:390px!important;width:100%!important}
+.concept-model-caption{font-size:11px}
+.concept-model-caption small{font-size:11px}
+.concept-model-selection b{font-size:13px}
+.concept-model-selection span,.concept-learning-goal{font-size:12px;line-height:1.65}
+.concept-detail-column{min-width:0}
+.concept-topic-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.concept-topic-list button{justify-content:space-between;min-height:46px;font-size:11px;line-height:1.35}
+.concept-topic-list button svg{flex:none}
+.concept-detail{padding:22px}
+.concept-detail h3{font-size:23px}
+.concept-definition{font-size:14px}
+.concept-explain-block p,.concept-example p,.concept-model-focus p{font-size:13px;line-height:1.7}
+.concept-pros li,.concept-cons li{font-size:12px;line-height:1.65}
+
+/* The architecture lab now reads top-to-bottom; controls no longer squeeze the canvas */
+.learning-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.learning-main,.learning-sidebar{min-width:0;width:100%}
+.lab-shell{width:100%;border-radius:14px}
+.scene-wrap,.scene-wrap canvas{height:410px!important;min-height:410px}
+.scene-wrap{width:100%;overflow:hidden}
+.component-inspector{padding:17px 20px}
+.component-inspector span{font-size:10px}
+.component-inspector p{font-size:12px;line-height:1.65}
+.lab-mode-tabs{flex-wrap:wrap;gap:8px;margin:16px 0}
+.lab-mode-tabs button{font-size:12px;padding:10px 14px}
+.learning-sidebar{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start}
+.learning-sidebar>.sidebar-card{min-width:0;padding:18px}
+.learning-sidebar>.sidebar-card:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.learning-sidebar>.sidebar-card:first-child>.panel-label,
+.learning-sidebar>.sidebar-card:first-child>.simulation-result,
+.learning-sidebar>.sidebar-card:first-child>.model-caveat{grid-column:1/-1}
+.learning-sidebar>.sidebar-card:first-child>.control-block{min-width:0}
+.learning-sidebar .panel-label{font-size:10px}
+.control-title{font-size:12px;align-items:flex-start}
+.control-title b{white-space:nowrap}
+.control-block{padding:14px 0}
+.range-labels,.microcopy{font-size:10px;line-height:1.5}
+.scenario-presets{display:flex;flex-wrap:wrap;gap:6px}
+.scenario-presets button{font-size:10px;padding:7px 9px}
+.failure-toggle{font-size:11px;padding:9px}
+.simulation-result{padding:14px}
+.simulation-result>p,.metric-list div{font-size:11px;line-height:1.5}
+.metric-list{gap:9px}
+.metric-list b{font-size:11px}
+.learning-outcome{font-size:12px;line-height:1.7}
+.learning-info{padding:20px}
+.learning-info h3{font-size:17px}
+.learning-info p,.learning-info li{font-size:13px;line-height:1.7}
+.tradeoff-grid{gap:12px}
+.tradeoff-grid>div{padding:15px}
+.tradeoff-grid b{font-size:13px}
+.tradeoff-grid p{font-size:12px}
+.lesson-notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lesson-note-card:last-child{grid-column:1/-1}
+.lesson-note-card,.quiz-card{padding:20px}
+.note-heading{font-size:14px}
+.lesson-note-card p,.lesson-note-card li{font-size:12px;line-height:1.7}
+.quiz-card h2{font-size:19px;line-height:1.45}
+.quiz-options button{font-size:13px;line-height:1.5;padding:13px 15px}
+
+@media(max-width:900px){
+ .lesson-content{width:calc(100% - 40px);padding-top:24px}
+ .lesson-title-row{grid-template-columns:minmax(0,1fr);gap:10px}
+ .lesson-title-row .lesson-pill{margin-top:0;justify-self:start}
+ .concept-topic-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .concept-model-scene,.concept-model-scene canvas{height:330px!important}
+ .learning-sidebar{grid-template-columns:minmax(0,1fr)}
+ .learning-sidebar>.sidebar-card:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .learning-sidebar>.sidebar-card:last-child{grid-column:1}
+ .scene-wrap,.scene-wrap canvas{height:350px!important;min-height:350px}
+}
+@media(max-width:620px){
+ .lesson-content{width:calc(100% - 28px);padding:18px 0 56px}
+ .lesson-title-row{margin-bottom:20px}
+ .lesson-title-row h1{font-size:30px}
+ .lesson-title-row p{font-size:14px}
+ .topic-primer,.concept-explorer{padding:16px}
+ .topic-primer-grid{grid-template-columns:1fr}
+ .topic-primer-grid .topic-primer-example{grid-column:auto}
+ .concept-model-scene,.concept-model-scene canvas{height:260px!important}
+ .concept-topic-list{grid-template-columns:1fr 1fr}
+ .concept-detail{padding:16px}
+ .concept-pros-cons{grid-template-columns:1fr}
+ .learning-sidebar>.sidebar-card:first-child{grid-template-columns:1fr}
+ .learning-sidebar>.sidebar-card:first-child>.panel-label,
+ .learning-sidebar>.sidebar-card:first-child>.simulation-result,
+ .learning-sidebar>.sidebar-card:first-child>.model-caveat{grid-column:1}
+ .scene-wrap,.scene-wrap canvas{height:290px!important;min-height:290px}
+ .lesson-notes{grid-template-columns:1fr}
+ .lesson-note-card:last-child{grid-column:auto}
+ .lb3d-instance-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){
+ .concept-topic-list{grid-template-columns:1fr}
+ .concept-navigation{align-items:stretch}
+ .concept-navigation button{justify-content:center}
+}
