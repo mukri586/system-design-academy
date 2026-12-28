@@ -13,3 +13,5 @@ This remains a deterministic educational approximation. Capacities are illustrat
 
 ## Validation coverage
 Regression tests assert cache hit/miss accounting, bottleneck selection, saturation reporting, single-limiter enforcement and request-flow behavior under component failure.
+
+M10 validation is run against the rebased release branch head.
