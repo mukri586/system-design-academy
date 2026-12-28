@@ -51,7 +51,6 @@ export default function InterviewPage(){
       <div style={section}><label htmlFor="phase-notes" style={{fontSize:14,fontWeight:750}}>Your design notes</label><p style={{...muted,margin:"4px 0 8px"}}>Capture assumptions, APIs, components, estimates, decisions and questions you would ask the interviewer.</p><textarea id="phase-notes" value={notes[phase.id]??""} onChange={event=>setNotes(current=>({...current,[phase.id]:event.target.value}))} placeholder="Write your reasoning and design here…" rows={7} style={textarea}/></div>
       <div style={{display:"flex",justifyContent:"space-between",gap:10,flexWrap:"wrap",marginTop:17}}><button disabled={phaseIndex===0} onClick={()=>setPhaseIndex(index=>Math.max(0,index-1))} style={secondary}>Previous phase</button>{phaseIndex<scenario.phases.length-1?<button onClick={()=>setPhaseIndex(index=>Math.min(scenario.phases.length-1,index+1))} style={primary}>Next phase <ArrowRight size={15}/></button>:<button onClick={()=>setShowReport(true)} style={primary}>Go to self-assessment <ArrowRight size={15}/></button>}</div>
       {showReport===false&&phaseIndex===scenario.phases.length-1?<div style={{...callout,marginTop:14}}><b style={{fontSize:13}}>Before you finish</b><p style={{...muted,marginBottom:0}}>Review your notes, then rate the evidence you demonstrated in the rubric. You can save the session report at the end.</p></div>:null}
-      {showReport===true?null:null}
      </>
     }
     </section>
