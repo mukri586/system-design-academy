@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import {useMemo,useState} from "react";
-import {ArrowLeft,ArrowRight,BookOpen,ChevronDown,Network,ShieldAlert,Sparkles} from "lucide-react";
+import {ArrowLeft,ArrowRight,BookOpen,Network,ShieldAlert,Sparkles} from "lucide-react";
 import {advancedModules} from "@/data/advanced-modules";
 export default function AdvancedPage(){
  const [selected,setSelected]=useState(advancedModules[0].id);
  const [filter,setFilter]=useState("All");
- const module=advancedModules.find(item=>item.id===selected)??advancedModules[0];
+ const selectedModule=advancedModules.find(item=>item.id===selected)??advancedModules[0];
  const areas=useMemo(()=>["All",...Array.from(new Set(advancedModules.map(item=>item.area)))],[]);
  const visible=advancedModules.filter(item=>filter==="All"||item.area===filter);
  return <main style={{minHeight:"100vh",background:"#f5f7fb",color:"#19283c"}}>
@@ -17,14 +17,14 @@ export default function AdvancedPage(){
    <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:22}}>{areas.map(area=><button key={area} onClick={()=>setFilter(area)} style={{border:filter===area?"1px solid #7fa1d1":"1px solid #dfe6ef",background:filter===area?"#eaf1fc":"#fff",color:"#47617f",padding:"8px 12px",borderRadius:30,fontSize:12,fontWeight:700,cursor:"pointer"}}>{area}</button>)}</div>
    <div style={{display:"grid",gridTemplateColumns:"minmax(260px,.75fr) minmax(0,1.7fr)",gap:16,alignItems:"start",marginTop:18}} className="advanced-layout">
     <aside style={panel}><div style={eyebrow}>ADVANCED CURRICULUM</div><h2 style={heading}>Choose a deep dive</h2>{visible.map(item=><button key={item.id} onClick={()=>setSelected(item.id)} style={{width:"100%",textAlign:"left",border:selected===item.id?"1px solid #82a3d2":"1px solid #e3e9f1",background:selected===item.id?"#f0f5fd":"#fff",borderRadius:11,padding:13,marginTop:9,cursor:"pointer",color:"#30445f"}}><b style={{fontSize:13,display:"block"}}>{item.title}</b><span style={{fontSize:11,color:"#718198",display:"block",marginTop:5}}>{item.area} · {item.level}</span></button>)}</aside>
-    <article style={panel}><div style={eyebrow}>{module.area.toUpperCase()} · {module.level.toUpperCase()}</div><h2 style={{fontSize:25,margin:"8px 0"}}>{module.title}</h2><p style={muted}>{module.summary}</p>
-     <div style={callout}><b style={{fontSize:13}}>Design scenario</b><p style={{...muted,marginBottom:0}}>{module.scenario}</p></div>
-     <div style={section}><h3 style={subheading}><Network size={17}/> Core building blocks</h3><ul style={list}>{module.components.map(item=><li key={item}>{item}</li>)}</ul></div>
-     <div style={section}><h3 style={subheading}><BookOpen size={17}/> Deep-dive concepts</h3><ul style={list}>{module.deepDives.map(item=><li key={item}>{item}</li>)}</ul></div>
-     <div style={section}><h3 style={subheading}><ShieldAlert size={17}/> Failure modes to reason about</h3><ul style={list}>{module.failureModes.map(item=><li key={item}>{item}</li>)}</ul></div>
-     <div style={section}><h3 style={subheading}><Sparkles size={17}/> Key trade-offs</h3><ul style={list}>{module.tradeoffs.map(item=><li key={item}>{item}</li>)}</ul></div>
-     <div style={callout}><b style={{fontSize:13}}>Interview design exercise</b><p style={{...muted,marginBottom:0}}>{module.exercise}</p></div>
-     <div style={section}><h3 style={subheading}>Knowledge checkpoints</h3>{module.questions.map((item,index)=><details key={item.prompt} style={question}><summary style={{fontWeight:700,fontSize:13,cursor:"pointer"}}>{index+1}. {item.prompt}</summary><p style={{...muted,marginBottom:0,marginTop:10}}>{item.answer}</p></details>)}</div>
+    <article style={panel}><div style={eyebrow}>{selectedModule.area.toUpperCase()} · {selectedModule.level.toUpperCase()}</div><h2 style={{fontSize:25,margin:"8px 0"}}>{selectedModule.title}</h2><p style={muted}>{selectedModule.summary}</p>
+     <div style={callout}><b style={{fontSize:13}}>Design scenario</b><p style={{...muted,marginBottom:0}}>{selectedModule.scenario}</p></div>
+     <div style={section}><h3 style={subheading}><Network size={17}/> Core building blocks</h3><ul style={list}>{selectedModule.components.map(item=><li key={item}>{item}</li>)}</ul></div>
+     <div style={section}><h3 style={subheading}><BookOpen size={17}/> Deep-dive concepts</h3><ul style={list}>{selectedModule.deepDives.map(item=><li key={item}>{item}</li>)}</ul></div>
+     <div style={section}><h3 style={subheading}><ShieldAlert size={17}/> Failure modes to reason about</h3><ul style={list}>{selectedModule.failureModes.map(item=><li key={item}>{item}</li>)}</ul></div>
+     <div style={section}><h3 style={subheading}><Sparkles size={17}/> Key trade-offs</h3><ul style={list}>{selectedModule.tradeoffs.map(item=><li key={item}>{item}</li>)}</ul></div>
+     <div style={callout}><b style={{fontSize:13}}>Interview design exercise</b><p style={{...muted,marginBottom:0}}>{selectedModule.exercise}</p></div>
+     <div style={section}><h3 style={subheading}>Knowledge checkpoints</h3>{selectedModule.questions.map((item,index)=><details key={item.prompt} style={question}><summary style={{fontWeight:700,fontSize:13,cursor:"pointer"}}>{index+1}. {item.prompt}</summary><p style={{...muted,marginBottom:0,marginTop:10}}>{item.answer}</p></details>)}</div>
      <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:20}}><Link href="/mentor" style={button}>Discuss with AI Mentor <ArrowRight size={15}/></Link><Link href="/studio" style={outline}>Open Design Studio <ArrowRight size={15}/></Link></div>
     </article>
    </div>
