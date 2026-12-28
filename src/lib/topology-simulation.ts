@@ -44,6 +44,15 @@ export function simulateTopology(nodes: PlaygroundNode[], edges: PlaygroundEdge[
   if (sources.length !== 1) errors.push("Add exactly one Client as the traffic source.");
   if (!nodes.some(n => n.kind === "service")) errors.push("Add at least one Application Service.");
   if (!nodes.some(n => n.kind === "database" || n.kind === "object-store" || n.kind === "queue")) errors.push("Add a downstream data store, queue, or object store.");
+  if (sources.length === 1) {
+    const reachable = new Set<string>([sources[0].id]);
+    const pending = [sources[0].id];
+    while (pending.length) for (const next of outgoing.get(pending.shift()!) ?? []) {
+      if (!reachable.has(next)) { reachable.add(next); pending.push(next); }
+    }
+    const unreachable = nodes.filter(n => !reachable.has(n.id));
+    if (unreachable.length) errors.push("Connect every component to the Client request path or remove unused components: " + unreachable.map(n => n.label).join(", ") + ".");
+  }
   if (errors.length) return { valid:false, errors, order, byNode:{}, accepted:0, processed:0, rejected:0, deduplicated:0, origin:0, queueBacklog:0, capacity:0, latency:null, state:"invalid", explanation:"Fix graph validation errors before running the simulation." };
 
   const byId = new Map(nodes.map(n => [n.id, n]));
