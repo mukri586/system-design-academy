@@ -388,3 +388,45 @@
  .concept-navigation{align-items:stretch}
  .concept-navigation button{justify-content:center}
 }
+
+
+/* Case-study sections contain their own nested grids; keep the section
+   wrapper in normal document flow so headings and cards cannot become
+   unrelated grid siblings. */
+.case-study-section{
+  display:block;
+  margin-top:24px;
+}
+.case-study-section>h2{
+  margin:10px 0 8px;
+  font:800 clamp(22px,2.4vw,30px)/1.25 Manrope,sans-serif;
+  letter-spacing:-.55px;
+  color:#21324a;
+}
+.case-study-section>h3{
+  margin:0 0 18px;
+  font:700 clamp(16px,1.8vw,20px)/1.4 Manrope,sans-serif;
+  color:#34445b;
+}
+.case-study-section>.architecture-comparison{
+  width:100%;
+  min-width:0;
+}
+.case-study-section>.lesson-notes{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:16px;
+}
+.case-study-section>.lesson-note-card{
+  min-width:0;
+}
+.case-study-section>.lesson-notes+.lesson-note-card{
+  margin-top:12px;
+}
+@media(max-width:900px){
+  .case-study-section>.lesson-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .case-study-section>.lesson-notes{grid-template-columns:1fr}
+}
