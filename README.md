@@ -107,3 +107,20 @@ The academy now includes additional guided labs for:
 - Authentication, authorization and tokens (OAuth/OIDC, scopes, issuer/audience validation, least privilege).
 
 Each concept includes a visual architecture, real-world example, alternatives, failure modes, and a design prompt with integrated architecture, delivery, operational, and implementation learning outcomes.
+
+
+## Advanced Design Studio (M1–M5)
+
+Open `/studio` for the first integrated advanced-learning experience:
+- Mechanism labs for queueing/tail latency, caching, database replication, and retries/resilience.
+- Interview practice prompts with requirement clarification, progressive hints, learner notes, and evaluation rubrics.
+- Operations tabletop scenarios for canary rollouts, database saturation, SLO/error budgets, and datastore migration.
+
+The Architecture Playground now executes a directed acyclic request-flow graph:
+- Exactly one Client source, at least one application service, and a downstream data store, queue, or object store are required.
+- Directed edges propagate traffic; disconnected components and cycles are rejected with validation messages.
+- Component failures stop traffic on affected paths. Rate limiters, idempotency stores, caches, queues, workers, and service/database capacity have explicit teaching semantics.
+- A hop-by-hop execution trace shows incoming and outgoing request rates per component.
+- Fan-out divides traffic evenly. Node capacities are fixed illustrative defaults. No network jitter, stochastic arrival process, provider-specific failover, or production query-cost model is implied.
+
+All labs and exercises are educational prototypes. Their values are not production capacity forecasts, SLO measurements, or a substitute for workload testing.
