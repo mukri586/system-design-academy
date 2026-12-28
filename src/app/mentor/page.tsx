@@ -75,7 +75,7 @@ export default function MentorPage() {
         <p style={{ color: "#65758b", fontSize: 17, lineHeight: 1.65 }}>A Socratic system design mentor that challenges assumptions, reviews your architecture, and helps you reason through scale, resilience and trade-offs.</p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(280px, .8fr)", gap: 18, alignItems: "start", marginTop: 28 }}>
+      <div className="mentor-layout" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.6fr) minmax(280px, .8fr)", gap: 18, alignItems: "start", marginTop: 28 }}>
         <section style={panel}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div><div style={eyebrow}>COACHING WORKSPACE</div><h2 style={{ margin: "7px 0 4px", fontSize: 22 }}>Your design session</h2><p style={muted}>Work one stage at a time. You control what to share.</p></div>
