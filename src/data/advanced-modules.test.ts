@@ -7,13 +7,13 @@ describe("advanced systems curriculum",()=>{
   expect(advancedModules.every(module=>module.level==="Advanced"||module.level==="Expert")).toBe(true);
  });
  it("includes architecture, resilience, trade-offs and interview exercises in every module",()=>{
-  for(const module of advancedModules){
-   expect(module.components.length).toBeGreaterThanOrEqual(5);
-   expect(module.deepDives.length).toBeGreaterThanOrEqual(4);
-   expect(module.failureModes.length).toBeGreaterThanOrEqual(4);
-   expect(module.tradeoffs.length).toBeGreaterThanOrEqual(3);
-   expect(module.exercise.length).toBeGreaterThan(80);
-   expect(module.questions.length).toBeGreaterThanOrEqual(2);
+  for(const item of advancedModules){
+   expect(item.components.length).toBeGreaterThanOrEqual(5);
+   expect(item.deepDives.length).toBeGreaterThanOrEqual(4);
+   expect(item.failureModes.length).toBeGreaterThanOrEqual(4);
+   expect(item.tradeoffs.length).toBeGreaterThanOrEqual(3);
+   expect(item.exercise.length).toBeGreaterThan(80);
+   expect(item.questions.length).toBeGreaterThanOrEqual(2);
   }
  });
 });
