@@ -8,3 +8,5 @@ Five advanced modules:
 5. Agent orchestration — tool authorization, workflow state, human approval, idempotency, audit and bounded autonomy.
 
 Each module provides a design scenario, architecture components, deep dives, failure modes, trade-offs, an interview exercise and knowledge checkpoints. The content is educational and does not prescribe a universal production architecture.
+
+The module content is intended for guided practice and interview preparation; validate architecture choices against workload and organizational constraints before production use.
