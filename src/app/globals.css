@@ -166,3 +166,111 @@
 .lb3d-state-toggle input{accent-color:#548bd5}
 .lb3d-disclaimer{display:flex;gap:5px;align-items:flex-start;margin:8px 0 0;color:#8795a8;font-size:7px;line-height:1.5}
 @media(max-width:560px){.lb3d-instance-row{grid-template-columns:repeat(2,minmax(0,1fr))}.lb3d-scene-wrap,.lb3d-scene-wrap canvas{height:220px!important}.lb3d-controls{padding:8px}}
+
+
+/* Responsive readability and alignment pass — laptop, tablet and mobile */
+.lesson-content{width:min(1180px,calc(100% - 64px));padding-top:30px;padding-bottom:88px}
+.lesson-title-row{align-items:flex-start;margin-bottom:28px;gap:28px}
+.lesson-title-row>div{min-width:0;max-width:820px}
+.lesson-title-row h1{font-size:clamp(30px,3.2vw,42px);line-height:1.18;letter-spacing:-1.1px}
+.lesson-title-row p{font-size:15px;line-height:1.65;max-width:760px}
+.lesson-title-row .lesson-pill{flex:none;margin-top:22px;font-size:11px}
+.topic-primer,.concept-explorer{padding:clamp(18px,2vw,28px);margin-bottom:22px}
+.topic-primer-heading h2,.concept-explorer-heading h2{font-size:clamp(21px,2vw,25px)}
+.topic-primer-heading p,.concept-explorer-heading p{font-size:14px;line-height:1.65}
+.topic-primer-grid{gap:14px}
+.topic-primer-grid article{padding:17px}
+.topic-primer-label{font-size:11px}
+.topic-primer-grid p{font-size:13px;line-height:1.65}
+.topic-primer-footer>b{font-size:12px}
+.topic-primer-footer ul{font-size:12px;gap:8px 22px}
+.concept-explorer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px}
+.concept-model-column{min-width:0}
+.concept-model-caption{font-size:10px;flex-wrap:wrap}
+.concept-model-caption small{font-size:10px}
+.concept-model-scene,.concept-model-scene canvas{height:340px!important}
+.concept-model-selection{padding:15px}
+.concept-model-selection b{font-size:12px}
+.concept-model-selection span,.concept-learning-goal{font-size:12px;line-height:1.6}
+.concept-topic-list{gap:7px}
+.concept-topic-list button{font-size:11px;padding:9px 11px}
+.concept-detail{padding:20px}
+.concept-detail-kicker{font-size:10px}
+.concept-detail h3{font-size:22px;line-height:1.3}
+.concept-definition{font-size:14px;line-height:1.7}
+.concept-explain-block{padding:15px}
+.concept-explain-block>b,.concept-pros-cons b{font-size:10px}
+.concept-explain-block p,.concept-example p,.concept-model-focus p{font-size:13px;line-height:1.65}
+.concept-pros-cons{gap:12px}
+.concept-pros,.concept-cons,.concept-example,.concept-model-focus{padding:15px}
+.concept-pros li,.concept-cons li{font-size:12px;line-height:1.6}
+.concept-example>b,.concept-model-focus>b{font-size:10px}
+.concept-navigation button{font-size:11px;padding:9px 12px}
+.concept-navigation span{font-size:11px}
+.lb3d-simulator{padding:16px;border-radius:10px;min-width:0}
+.lb3d-topline{font-size:10px;letter-spacing:.8px}
+.lb3d-live{font-size:9px}
+.lb3d-controls{padding:13px;gap:12px}
+.lb3d-control-group label{font-size:11px}
+.lb3d-segment button,.lb3d-control-group select{font-size:11px;padding:9px;min-width:0}
+.lb3d-scene-wrap{height:300px}
+.lb3d-scene-wrap canvas{height:300px!important}
+.lb3d-loading{height:300px;font-size:12px}
+.lb3d-instance-row{gap:8px}
+.lb3d-instance{padding:10px 7px;gap:5px}
+.lb3d-instance span{font-size:9px}
+.lb3d-instance strong{font-size:20px}
+.lb3d-instance small{font-size:9px}
+.lb3d-instance button{font-size:9px;padding:7px 4px}
+.lb3d-metrics{gap:8px}
+.lb3d-metrics div{padding:11px}
+.lb3d-metrics span{font-size:10px}
+.lb3d-metrics strong{font-size:12px;line-height:1.35}
+.lb3d-explanation{gap:8px}
+.lb3d-explanation>div{padding:12px;gap:9px}
+.lb3d-explanation b{font-size:11px}
+.lb3d-explanation p{font-size:11px;line-height:1.55}
+.lb3d-state-toggle{font-size:11px;line-height:1.5}
+.lb3d-disclaimer{font-size:10px;line-height:1.55}
+.lesson-notes{gap:14px;margin-top:22px}
+.lesson-note-card,.quiz-card{padding:20px}
+.note-heading{font-size:14px}
+.lesson-note-card p,.lesson-note-card li{font-size:12px;line-height:1.7}
+.quiz-card h2{font-size:19px;line-height:1.4}
+.quiz-options button{font-size:13px;line-height:1.5;padding:12px 14px}
+.quiz-feedback{font-size:12px;line-height:1.6}
+
+@media(max-width:1180px){
+ .lesson-content{width:min(100% - 48px,1000px)}
+ .concept-explorer-grid{grid-template-columns:minmax(0,1fr)}
+ .concept-model-column{position:relative;top:auto}
+ .concept-model-scene,.concept-model-scene canvas{height:360px!important}
+ .lb3d-instance-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .topic-primer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topic-primer-grid .topic-primer-example{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .lesson-content{width:calc(100% - 32px);padding-top:18px;padding-bottom:56px}
+ .lesson-title-row{gap:12px;margin-bottom:20px}
+ .lesson-title-row h1{font-size:clamp(27px,7vw,34px)}
+ .lesson-title-row p{font-size:14px}
+ .lesson-title-row .lesson-pill{margin-top:0}
+ .topic-primer,.concept-explorer{padding:16px}
+ .topic-primer-heading,.concept-explorer-heading{flex-direction:column;gap:10px}
+ .topic-primer-grid{grid-template-columns:1fr}
+ .topic-primer-grid .topic-primer-example{grid-column:auto}
+ .concept-model-scene,.concept-model-scene canvas{height:290px!important}
+ .concept-model-caption{flex-direction:column}
+ .concept-pros-cons{grid-template-columns:1fr}
+ .lb3d-scene-wrap{height:260px}
+ .lb3d-scene-wrap canvas{height:260px!important}
+ .lb3d-instance-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lesson-notes{grid-template-columns:1fr}
+ .lesson-note-card:last-child{grid-column:auto}
+}
+@media(max-width:420px){
+ .lb3d-topline{align-items:flex-start;flex-direction:column}
+ .lb3d-segment{grid-template-columns:1fr}
+ .lb3d-metrics{grid-template-columns:1fr 1fr}
+ .concept-navigation{flex-wrap:wrap}
+}
