@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, Boxes, ChevronDown, Clock3, Database, Globe2, Layers3, MessageSquare, RadioTower, Search, ShieldCheck, Sparkles, Workflow } from "lucide-react";
+import { ArrowRight, Boxes, Clock3, Layers3, Search, ShieldCheck, Sparkles } from "lucide-react";
 
 type CaseStudy = { id:string; title:string; category:string; level:string; scenario:string; requirements:string[]; scale:string; apis:string[]; data:string[]; architecture:string[]; bottlenecks:string[]; failure:string[]; tradeoffs:string[]; exercise:string; };
 const cases:CaseStudy[] = [
