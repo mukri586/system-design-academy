@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
-import {ArrowRight,Boxes,CheckCircle2,Clock3,Layers3,Search,ShieldCheck,Sparkles,Target,Users} from "lucide-react";
+import {ArrowRight,BrainCircuit,Boxes,CheckCircle2,Clock3,Layers3,Search,ShieldCheck,Sparkles,Target,Users} from "lucide-react";
 import {lessons} from "@/data/lessons";
 export default function HomePage(){
 const [query,setQuery]=useState(""),[completed,setCompleted]=useState<string[]>([]);
